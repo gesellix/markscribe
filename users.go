@@ -1,8 +1,6 @@
 package main
 
 import (
-	"context"
-
 	"github.com/shurcooL/githubv4"
 )
 
@@ -26,7 +24,7 @@ var recentFollowersQuery struct {
 }
 
 func getUsername() (string, error) {
-	err := gitHubClient.Query(context.Background(), &viewerQuery, nil)
+	err := queryGitHub(&viewerQuery, nil)
 	if err != nil {
 		return "", err
 	}
@@ -42,7 +40,7 @@ func recentFollowers(count int) []User {
 		"username": githubv4.String(username),
 		"count":    githubv4.Int(count), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow
 	}
-	err := gitHubClient.Query(context.Background(), &recentFollowersQuery, variables)
+	err := queryGitHub(&recentFollowersQuery, variables)
 	if err != nil {
 		panic(err)
 	}

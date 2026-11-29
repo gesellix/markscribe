@@ -1,8 +1,6 @@
 package main
 
 import (
-	"context"
-
 	"github.com/shurcooL/githubv4"
 )
 
@@ -34,7 +32,7 @@ func sponsors(count int) []Sponsor {
 		"username": githubv4.String(username),
 		"count":    githubv4.Int(count), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow
 	}
-	err := gitHubClient.Query(context.Background(), &sponsorsQuery, variables)
+	err := queryGitHub(&sponsorsQuery, variables)
 	if err != nil {
 		panic(err)
 	}
