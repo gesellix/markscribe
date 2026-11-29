@@ -64,14 +64,12 @@ var repoReleasesQuery struct {
 
 var repoQuery struct {
 	Repository struct {
-		Description   githubv4.String
-		NameWithOwner githubv4.String
-		IsPrivate     githubv4.Boolean
-		URL           githubv4.String
-		Stargazers    struct {
-			TotalCount githubv4.Int
-		}
-		Releases qlRelease `graphql:"releases(last: 1)"`
+		Description    githubv4.String
+		NameWithOwner  githubv4.String
+		IsPrivate      githubv4.Boolean
+		URL            githubv4.String
+		StargazerCount githubv4.Int
+		Releases       qlRelease `graphql:"releases(last: 1)"`
 	} `graphql:"repository(owner:$owner, name:$name)"`
 }
 
@@ -320,7 +318,7 @@ func repo(owner, name string) Repo {
 		Name:        string(repo.NameWithOwner),
 		URL:         string(repo.URL),
 		Description: string(repo.Description),
-		Stargazers:  int(repo.Stargazers.TotalCount),
+		Stargazers:  int(repo.StargazerCount),
 		IsPrivate:   bool(repo.IsPrivate),
 		LastRelease: releaseFromQL(repo.Releases),
 	}

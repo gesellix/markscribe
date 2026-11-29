@@ -105,13 +105,11 @@ type qlRepositoryLite struct {
 }
 
 type qlRepository struct {
-	NameWithOwner githubv4.String
-	URL           githubv4.String
-	Description   githubv4.String
-	IsPrivate     githubv4.Boolean
-	Stargazers    struct {
-		TotalCount githubv4.Int
-	}
+	NameWithOwner  githubv4.String
+	URL            githubv4.String
+	Description    githubv4.String
+	IsPrivate      githubv4.Boolean
+	StargazerCount githubv4.Int
 }
 
 type qlUser struct {
@@ -154,7 +152,7 @@ func repoFromQL(repo qlRepository) Repo {
 		Name:        string(repo.NameWithOwner),
 		URL:         string(repo.URL),
 		Description: string(repo.Description),
-		Stargazers:  int(repo.Stargazers.TotalCount),
+		Stargazers:  int(repo.StargazerCount),
 		IsPrivate:   bool(repo.IsPrivate),
 	}
 }

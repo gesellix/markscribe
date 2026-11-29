@@ -37,13 +37,11 @@ func TestPullRequestFromQL(t *testing.T) {
 		State:     githubv4.PullRequestStateMerged,
 		CreatedAt: githubv4.DateTime{Time: createdAt},
 		Repository: qlRepository{
-			NameWithOwner: "o/r",
-			URL:           "https://github.com/o/r",
-			Description:   "repo description",
-			IsPrivate:     false,
-			Stargazers: struct {
-				TotalCount githubv4.Int
-			}{TotalCount: 42},
+			NameWithOwner:  "o/r",
+			URL:            "https://github.com/o/r",
+			Description:    "repo description",
+			IsPrivate:      false,
+			StargazerCount: 42,
 		},
 	}
 
@@ -106,13 +104,11 @@ func TestReleaseFromQL(t *testing.T) {
 
 func TestRepoFromQL(t *testing.T) {
 	in := qlRepository{
-		NameWithOwner: "o/r",
-		URL:           "https://github.com/o/r",
-		Description:   "repo description",
-		IsPrivate:     true,
-		Stargazers: struct {
-			TotalCount githubv4.Int
-		}{TotalCount: 7},
+		NameWithOwner:  "o/r",
+		URL:            "https://github.com/o/r",
+		Description:    "repo description",
+		IsPrivate:      true,
+		StargazerCount: 7,
 	}
 
 	got := repoFromQL(in)
