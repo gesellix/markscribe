@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"sort"
 	"strings"
@@ -94,7 +93,7 @@ func contributedRepos() []repoContribution {
 			"from":     githubv4.DateTime{Time: now.AddDate(0, -monthsAgo, 0)},
 			"to":       githubv4.DateTime{Time: now.AddDate(0, -monthsAgo+6, 0)},
 		}
-		err := gitHubClient.Query(context.Background(), &recentContributionsQuery, variables)
+		err := queryGitHub(&recentContributionsQuery, variables)
 		if err != nil {
 			panic(err)
 		}
@@ -165,7 +164,7 @@ func recentPullRequests(count int) []PullRequest {
 		"username": githubv4.String(username),
 		"count":    githubv4.Int(count + 1), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow (+1 in case we encounter the meta-repo itself)
 	}
-	err := gitHubClient.Query(context.Background(), &recentPullRequestsQuery, variables)
+	err := queryGitHub(&recentPullRequestsQuery, variables)
 	if err != nil {
 		panic(err)
 	}
@@ -198,7 +197,7 @@ func recentRepos(count int) []Repo {
 		"count":    githubv4.Int(count + 1), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow (+1 in case we encounter the meta-repo itself)
 		"isFork":   githubv4.Boolean(false),
 	}
-	err := gitHubClient.Query(context.Background(), &recentReposQuery, variables)
+	err := queryGitHub(&recentReposQuery, variables)
 	if err != nil {
 		panic(err)
 	}
@@ -228,7 +227,7 @@ func recentForks(count int) []Repo {
 		"count":    githubv4.Int(count + 1), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow (+1 in case we encounter the meta-repo itself)
 		"isFork":   githubv4.Boolean(true),
 	}
-	err := gitHubClient.Query(context.Background(), &recentReposQuery, variables)
+	err := queryGitHub(&recentReposQuery, variables)
 	if err != nil {
 		panic(err)
 	}
@@ -267,7 +266,7 @@ func recentReleases(count int) []Repo {
 			"owner": githubv4.String(owner),
 			"name":  githubv4.String(name),
 		}
-		err := gitHubClient.Query(context.Background(), &repoReleasesQuery, variables)
+		err := queryGitHub(&repoReleasesQuery, variables)
 		if err != nil {
 			panic(err)
 		}
@@ -311,7 +310,7 @@ func repo(owner, name string) Repo {
 		"owner": githubv4.String(owner),
 		"name":  githubv4.String(name),
 	}
-	err := gitHubClient.Query(context.Background(), &repoQuery, variables)
+	err := queryGitHub(&repoQuery, variables)
 	if err != nil {
 		panic(err)
 	}

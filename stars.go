@@ -1,8 +1,6 @@
 package main
 
 import (
-	"context"
-
 	"github.com/shurcooL/githubv4"
 )
 
@@ -31,7 +29,7 @@ outer:
 			"count":    githubv4.Int(count), //nolint:gosec // count is a small CLI-provided value, never near int32 overflow
 			"after":    after,
 		}
-		err := gitHubClient.Query(context.Background(), &recentStarsQuery, variables)
+		err := queryGitHub(&recentStarsQuery, variables)
 		if err != nil {
 			panic(err)
 		}
