@@ -74,6 +74,7 @@ var (
 	username        string
 
 	write = flag.String("write", "", "write output to")
+	user  = flag.String("username", "", "GitHub user to render data for (default: owner of GITHUB_TOKEN)")
 )
 
 func main() {
@@ -135,7 +136,8 @@ func main() {
 	gitHubClient = githubv4.NewClient(httpClient)
 	goodReadsClient = goodreads.NewClient(goodReadsToken)
 
-	if len(gitHubToken) > 0 {
+	username = *user
+	if len(gitHubToken) > 0 && username == "" {
 		username, err = getUsername()
 		if err != nil {
 			fmt.Println("Can't retrieve GitHub profile:", err)
