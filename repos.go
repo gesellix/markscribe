@@ -55,14 +55,18 @@ var recentReposQuery struct {
 	} `graphql:"user(login:$username)"`
 }
 
-var repoReleasesQuery struct {
+// repoReleasesQueryT and repoQueryT are decoded into a fresh value per request.
+// The GraphQL decoder leaves fields untouched when the response value is null
+// (e.g. a repository without a description), so reusing one value across
+// requests would leak data from the previous repository.
+type repoReleasesQueryT struct {
 	Repository struct {
 		qlRepositoryLite
 		Releases qlRelease `graphql:"releases(first: 10, orderBy: {field: CREATED_AT, direction: DESC})"`
 	} `graphql:"repository(owner:$owner, name:$name)"`
 }
 
-var repoQuery struct {
+type repoQueryT struct {
 	Repository struct {
 		Description   githubv4.String
 		NameWithOwner githubv4.String
@@ -267,6 +271,7 @@ func recentReleases(count int) []Repo {
 			"owner": githubv4.String(owner),
 			"name":  githubv4.String(name),
 		}
+		var repoReleasesQuery repoReleasesQueryT
 		err := gitHubClient.Query(context.Background(), &repoReleasesQuery, variables)
 		if err != nil {
 			panic(err)
@@ -311,6 +316,7 @@ func repo(owner, name string) Repo {
 		"owner": githubv4.String(owner),
 		"name":  githubv4.String(name),
 	}
+	var repoQuery repoQueryT
 	err := gitHubClient.Query(context.Background(), &repoQuery, variables)
 	if err != nil {
 		panic(err)
