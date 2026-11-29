@@ -268,6 +268,14 @@ create a new token by going to your profile settings:
 
 `Developer settings` > `Personal access tokens` > `Generate new token`
 
+By default markscribe renders data for the owner of the token. To render a
+specific user instead, pass `-username`. This also lets you use the
+workflow token in GitHub Actions (`GITHUB_TOKEN: ${{ github.token }}`), whose
+owner is `github-actions[bot]`. That token also works when an organization you
+contribute to forbids personal access tokens:
+
+    markscribe -username ${{ github.repository_owner }} -write README.md template.tpl
+
 ## GoodReads API key
 
 In order to access some of GoodReads' API, markscribe requires you to provide a
